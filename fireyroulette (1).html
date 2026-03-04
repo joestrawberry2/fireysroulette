@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Firey's Roulette</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --fire-red: #ff2200;
+      --fire-orange: #ff7700;
+      --fire-yellow: #ffd000;
+      --dark-bg: #0d0d0d;
+      --card-bg: #181818;
+      --text-main: #fff9f0;
+      --text-muted: #c8b59a;
+      --glow: 0 0 24px #ff7700aa, 0 0 60px #ff220044;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark-bg);
+      color: var(--text-main);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 100%, #ff220022 0%, transparent 70%),
+        radial-gradient(ellipse 60% 30% at 20% 100%, #ff770018 0%, transparent 60%),
+        radial-gradient(ellipse 60% 30% at 80% 100%, #ffd00012 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+      animation: fireFlicker 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes fireFlicker {
+      0%   { opacity: 0.7; transform: scaleY(1); }
+      50%  { opacity: 1;   transform: scaleY(1.04); }
+      100% { opacity: 0.8; transform: scaleY(0.97); }
+    }
+
+    .ember {
+      position: fixed;
+      border-radius: 50%;
+      opacity: 0;
+      z-index: 1;
+      animation: floatEmber linear infinite;
+    }
+    @keyframes floatEmber {
+      0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.9; }
+      80%  { opacity: 0.5; }
+      100% { transform: translateY(-90vh) translateX(var(--drift)) scale(0.3); opacity: 0; }
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 48px 24px 12px;
+    }
+
+    .flame-icon {
+      font-size: 3rem;
+      display: inline-block;
+      animation: flamePulse 1.5s ease-in-out infinite alternate;
+      filter: drop-shadow(0 0 16px #ff7700);
+    }
+    @keyframes flamePulse {
+      from { transform: scale(1) rotate(-3deg); }
+      to   { transform: scale(1.12) rotate(3deg); }
+    }
+
+    h1 {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(3rem, 10vw, 6rem);
+      letter-spacing: 0.06em;
+      line-height: 1;
+      background: linear-gradient(135deg, #ffd000 0%, #ff7700 40%, #ff2200 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 24px #ff220099);
+      margin-top: 8px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    main {
+      position: relative;
+      z-index: 10;
+      width: min(860px, 95vw);
+      margin: 32px auto 0;
+    }
+
+    .player-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 2px solid #ff770033;
+      box-shadow: var(--glow), 0 8px 48px #00000088;
+      overflow: hidden;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+
+    .player-card:hover {
+      border-color: #ff770066;
+      box-shadow: 0 0 36px #ff7700bb, 0 0 80px #ff220055, 0 8px 48px #00000088;
+    }
+
+    video {
+      width: 100%;
+      display: block;
+      background: #000;
+      max-height: 480px;
+      object-fit: contain;
+    }
+
+    .video-info {
+      padding: 16px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff2200, #ff7700);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      box-shadow: 0 0 10px #ff220066;
+      width: fit-content;
+    }
+
+    .video-title {
+      font-family: 'Bangers', cursive;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--fire-yellow);
+    }
+
+    .video-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 40px 24px 36px;
+      margin-top: 24px;
+    }
+
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #ff7700, transparent);
+      margin: 16px auto;
+      border-radius: 999px;
+    }
+
+    .credits-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #66554a;
+      margin-bottom: 8px;
+    }
+
+    .credits-name {
+      font-family: 'Bangers', cursive;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ff9900, #ffd000);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px #ff990066);
+    }
+
+    .credits-handle {
+      font-size: 0.85rem;
+      color: #9a8070;
+      margin-top: 2px;
+    }
+
+    .credits-handle a {
+      color: #ff9933;
+      text-decoration: none;
+    }
+    .credits-handle a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <script>
+    (function() {
+      for (let i = 0; i < 18; i++) {
+        const e = document.createElement('div');
+        e.className = 'ember';
+        const size = 2 + Math.random() * 4;
+        e.style.cssText = `
+          left: ${Math.random() * 100}vw;
+          bottom: -10px;
+          width: ${size}px;
+          height: ${size}px;
+          animation-duration: ${5 + Math.random() * 8}s;
+          animation-delay: ${Math.random() * 8}s;
+          --drift: ${(Math.random() - 0.5) * 120}px;
+          background: ${Math.random() > 0.5 ? '#ff7700' : '#ffd000'};
+          box-shadow: 0 0 6px #ff2200;
+        `;
+        document.body.appendChild(e);
+      }
+    })();
+  </script>
+
+  <header>
+    <div class="flame-icon">🔥</div>
+    <h1>Firey's Roulette</h1>
+    <p class="subtitle">A Real-Life YouTube Game</p>
+  </header>
+
+  <main>
+    <div class="player-card">
+      <video controls autoplay>
+        <source src="fireyroulette.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-info">
+        <div class="badge">🎲 Real-Life Game</div>
+        <div class="video-title">Firey's Roulette</div>
+        <div class="video-desc">
+          A real-life game created by <strong>Cary Huang (Humany)</strong> — inspired by the world of YouTube object shows.
+          Spin the wheel, take your chances, and see if Firey's luck is on your side. Not a video game — a genuine
+          real-life experience crafted with creativity and fun!
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="divider"></div>
+    <div class="credits-label">Game Created by</div>
+    <div class="credits-name">Cary Huang</div>
+    <div class="credits-handle">
+      aka <a href="https://www.youtube.com/@humany" target="_blank" rel="noopener">Humany</a>
+    </div>
+    <div class="divider"></div>
+  </footer>
+
+</body>
+</html>
